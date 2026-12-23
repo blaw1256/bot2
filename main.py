@@ -82,9 +82,23 @@ async def on_ready():
 async def help(interaction: discord.Interaction):
     em = discord.Embed(title="Warps Shop Bot Commands", type="article")
     em.add_field(name="/help", value="Shows you all the commands.", inline=False)
-    em.add_field(name="/shop", value="Shows you all the items everything that is currently available in the shop. You can navigate through the pages of the shop by pressing on the reactions. Be aware that the bot will stop repsonding to the reactions after 10 minutes.", inline=False)
-    em.add_field(name="/buy", value="This is the command used when you want to buy something from the shop. Fill in 'item_name' with the name of the item in the shop you wish to purchase, and 'amount' with the number of that item you wish to buy. Once the transaction has gone through, the shop will be updated with your pruchase.", inline=False)
-    em.add_field(name="/sell", value="This is the command used when you want to sell something to the shop. Fill in 'name' with the name of the item, 'price' with the amount of gold you're asking for (Typically half its cost, if you're in doubt then you can ask the RPG Officer in DM's or in the shop channel), 'desc' with a brief description of the item (If the item is an official item, just send in a link to its page on a wiki. If it is a homebrew item, just write out briefly what it does), and finally 'stock' with the number of the item you are selling. Once the transaction has gone through, the RPG Officer will have to double check the item, before allowing it to be purchased from the shop.", inline=False)
+    
+    em.add_field(name="/shop", value="""Shows you all the items everything that is currently available in the shop. You can navigate
+                                         through the pages of the shop by pressing on the reactions. Be aware that the bot will stop 
+                                         repsonding to the reactions after 10 minutes.""", inline=False)
+    
+    em.add_field(name="/buy", value="""This is the command used when you want to buy something from the shop. Fill in 'item_name' 
+                                        with the name of the item in the shop you wish to purchase, and 'amount' with the number 
+                                        of that item you wish to buy. Once the transaction has gone through, the shop will be updated
+                                         with your purchase.""", inline=False)
+    
+    em.add_field(name="/sell", value="""This is the command used when you want to sell something to the shop. Fill in 'name'
+                                         with the name of the item, 'price' with the amount of gold you're asking for (Typically 
+                                         half its cost, if you're in doubt then you can ask the RPG Officer in DM's or in the shop channel), 
+                                         'desc' with a brief description of the item (If the item is an official item, just send in a link to its page 
+                                         on a wiki. If it is a homebrew item, just write out briefly what it does), and finally 'stock' with the number 
+                                         of the item you are selling. Once the transaction has gone through, the RPG Officer will have to double check the 
+                                         item, before allowing it to be purchased from the shop.""", inline=False)
 
     await interaction.response.send_message("Help Page", embed=em, ephemeral=True)
 
