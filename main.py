@@ -98,7 +98,7 @@ async def buy(interaction: discord.Interaction, item_name:str, amount:int):
     #await interaction.response.send_message("test")
     if cell != None:
         outcome = sheets.stock_reduce(cell,amount)
-        if outcome == ' stock error':
+        if outcome == 'stock error':
             em = discord.Embed(title="Failecd: Tried to buy more than there is in stock.")
             await interaction.response.send_message(embed=em,ephemeral=True)                     #not enough stock
         elif outcome == 'tier error':
